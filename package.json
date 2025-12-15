@@ -1,0 +1,12 @@
+{
+  "name": "automation-assignment",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test tests/ui",
+    "test:api": "npx playwright test tests/api"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.43.0"
+  }
+}
