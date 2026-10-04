@@ -11,8 +11,8 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 5_000 },
   reporter: env.CI
-    ? [['github'], ['list'], ['html', { open: 'never' }]]
-    : [['list'], ['html', { open: 'never' }]],
+    ? [['github'], ['list'], ['html', { open: 'never', title: 'Pagewright test report' }]]
+    : [['list'], ['html', { open: 'never', title: 'Pagewright test report' }]],
   use: {
     testIdAttribute: 'data-test',
     trace: 'retain-on-failure',
