@@ -4,7 +4,11 @@ A Playwright + TypeScript test framework covering a web shop UI and a REST booki
 
 [![CI](https://github.com/Raja9964/Pagewright/actions/workflows/ci.yml/badge.svg)](https://github.com/Raja9964/Pagewright/actions/workflows/ci.yml)
 
-![Playwright HTML report](docs/screenshots/html-report.png)
+**[▶ Live test report](https://raja9964.github.io/Pagewright/)**
+
+The Playwright HTML report from the latest CI run on `main`, republished after every push. Open a test to see its steps, or its trace to replay the run in your browser.
+
+[![Playwright HTML report](docs/screenshots/html-report.png)](https://raja9964.github.io/Pagewright/)
 
 ## What's covered
 
@@ -72,7 +76,7 @@ flowchart LR
 
 ```
 .
-├── .github/workflows/ci.yml   # lint, typecheck, tests, report artifact
+├── .github/workflows/ci.yml   # lint, typecheck, tests, report publishing
 ├── playwright.config.ts       # projects, reporters, retries, trace/video policy
 ├── src
 │   ├── api                    # AuthClient, BookingClient, zod schemas, ApiError
@@ -87,7 +91,7 @@ flowchart LR
     └── ui                     # login, logout, inventory, cart, checkout
 ```
 
-## Getting started
+## Run it locally
 
 Requires Node.js 20 or newer (CI uses the version in `.nvmrc`).
 
@@ -126,15 +130,15 @@ Any Playwright CLI filter works too, for example `npx playwright test --project=
 
 Settings are read from the environment (or a `.env` file) and validated with zod at startup. Blank values fall back to the defaults.
 
-| Variable          | Default                                | Purpose                                 |
-| ----------------- | -------------------------------------- | --------------------------------------- |
-| `SAUCE_BASE_URL`  | `https://www.saucedemo.com`            | UI base URL                             |
-| `SAUCE_USERNAME`  | `standard_user`                        | User for the shared login state         |
-| `SAUCE_PASSWORD`  | `secret_sauce`                         | Password for all demo users             |
-| `BOOKER_BASE_URL` | `https://restful-booker.herokuapp.com` | API base URL                            |
-| `BOOKER_USERNAME` | `admin`                                | API auth username                       |
-| `BOOKER_PASSWORD` | `password123`                          | API auth password                       |
-| `CI`              | `false`                                | Enables retries, video and CI reporters |
+| Variable          | Default                                | Purpose                                              |
+| ----------------- | -------------------------------------- | ---------------------------------------------------- |
+| `SAUCE_BASE_URL`  | `https://www.saucedemo.com`            | UI base URL                                          |
+| `SAUCE_USERNAME`  | `standard_user`                        | User for the shared login state                      |
+| `SAUCE_PASSWORD`  | `secret_sauce`                         | Password for all demo users                          |
+| `BOOKER_BASE_URL` | `https://restful-booker.herokuapp.com` | API base URL                                         |
+| `BOOKER_USERNAME` | `admin`                                | API auth username                                    |
+| `BOOKER_PASSWORD` | `password123`                          | API auth password                                    |
+| `CI`              | `false`                                | Enables retries, full traces, video and CI reporters |
 
 The demo credentials are published by the apps themselves, so they are safe to commit as defaults.
 
@@ -144,13 +148,17 @@ The demo credentials are published by the apps themselves, so they are safe to c
 
 1. **Lint and typecheck**: ESLint, Prettier check and `tsc`.
 2. **Playwright tests**: installs Chromium and runs the whole suite.
+3. **Publish report** (`main` only): deploys the HTML report to GitHub Pages. It runs even when tests fail, so the live report always shows the latest run.
 
-When `CI` is set, Playwright retries failed tests twice, keeps traces, screenshots and video for failures, and adds GitHub annotations.
+When `CI` is set, Playwright retries failed tests twice, records a trace for every test, keeps screenshots and video for failures, and adds GitHub annotations.
 
 ## Reports
 
+- **Live:** the [report from the latest run on `main`](https://raja9964.github.io/Pagewright/) is hosted on GitHub Pages. Its Metadata panel links to the commit that was tested, and every test has a trace that opens in the browser.
 - **Locally:** `npm run report` opens `playwright-report/`. Failed tests include the trace, a screenshot and, in CI, a video.
 - **In CI:** the HTML report is uploaded as the `playwright-report` artifact on every run, whether it passes or fails. Download it from the workflow run, unzip it, and run `npx playwright show-report <folder>`.
+
+![Trace of the end-to-end checkout test](docs/screenshots/trace-viewer.png)
 
 ## License
 
