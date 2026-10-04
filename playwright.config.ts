@@ -15,7 +15,8 @@ export default defineConfig({
     : [['list'], ['html', { open: 'never', title: 'Pagewright test report' }]],
   use: {
     testIdAttribute: 'data-test',
-    trace: 'retain-on-failure',
+    // CI keeps every trace so the published report can replay any test.
+    trace: env.CI ? 'on' : 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: env.CI ? 'retain-on-failure' : 'off',
   },
