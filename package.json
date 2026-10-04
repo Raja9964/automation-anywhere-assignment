@@ -1,12 +1,43 @@
 {
-  "name": "automation-assignment",
+  "name": "pagewright",
   "version": "1.0.0",
+  "description": "Playwright + TypeScript test framework covering a web shop UI and a REST booking API",
+  "private": true,
+  "license": "MIT",
+  "author": "Raja Mohamad",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Raja9964/Pagewright.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "npx playwright test",
-    "test:ui": "npx playwright test tests/ui",
-    "test:api": "npx playwright test tests/api"
+    "test": "playwright test",
+    "test:ui": "playwright test --project=chromium",
+    "test:api": "playwright test --project=api",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:headed": "playwright test --project=chromium --headed",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "@playwright/test": "^1.43.0"
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^24.19.1",
+    "dotenv": "^18.0.5",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-playwright": "^2.12.0",
+    "globals": "^17.13.0",
+    "prettier": "^3.9.9",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.0",
+    "zod": "^4.6.5"
   }
 }
